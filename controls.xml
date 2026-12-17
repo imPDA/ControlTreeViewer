@@ -3,10 +3,10 @@
         <Label name="LibControlTree_RowTemplate" inherits="ZO_SelectableLabel" virtual="true">
             <Dimensions y="32" />
             <Controls>
-                <Label name="$(parent)Label" font="ZoFontWinH4" wrapMode="ELLIPSIS" verticalAlignment="CENTER">
+                <Label name="$(parent)Label" font="ZoFontGamepadBold22" wrapMode="ELLIPSIS" verticalAlignment="CENTER">
                     <Anchor point="LEFT" />
                 </Label>
-                <Label name="$(parent)Type" font="ZoFontGame" color="999999AA" text="Update: - ms" mouseEnabled="true">
+                <Label name="$(parent)Type" font="$(GAMEPAD_MEDIUM_FONT)|$(GP_20)|soft-shadow-thin" color="999999BB" text="Update: - ms" mouseEnabled="true">
                     <Anchor point="LEFT" relativeTo="$(parent)Label" relativePoint="RIGHT" offsetX="4" />
                 </Label>
                 <Texture name="$(parent)Navigation" mouseEnabled="true" tier="MEDIUM">  <!-- textureFile="LibControlTree/nav2.dds" -->
@@ -21,7 +21,7 @@
             <Anchor point="LEFT" offsetX="100" />
             <Dimensions x="400" y="600" />
             <Controls>
-                <Label name="$(parent)ControlName" font="ZoFontWinH3" color="FFFFFF" hidden="true" layer="TEXT">
+                <Label name="$(parent)ControlName" font="ZoFontGamepadBold22" color="FFFFFF" hidden="true" layer="TEXT">
                     <Anchor point="BOTTOM" relativeTo="GuiRoot" relativePoint="TOPLEFT"/>
                 </Label>
 
@@ -34,7 +34,7 @@
 							<Dimensions x="400" y="32" />
 							<Anchor point="TOPLEFT" />
 							<Controls>
-								<Label name="$(parent)Dummy" font="ZoFontWinH3" color="EEAA11" text="LibControlTree">
+								<Label name="$(parent)Dummy" font="ZoFontGamepadBold22" color="EEAA11" text="GuiRoot">
                                     <Anchor point="LEFT" />
                                 </Label>
 							</Controls>
@@ -56,7 +56,7 @@
                         <Backdrop name="$(parent)Background" inherits="ZO_LargeKeyBackdrop" excludeFromResizeToFitExtents="true">
                             <AnchorFill />
                         </Backdrop>
-                        <Label name="$(parent)Label" font="ZoFontWinH3" color="INTERFACE_COLOR_TYPE_TEXT_COLORS:INTERFACE_TEXT_COLOR_NORMAL" text="-">
+                        <Label name="$(parent)Label" font="ZoFontGamepadBold20" color="INTERFACE_COLOR_TYPE_TEXT_COLORS:INTERFACE_TEXT_COLOR_NORMAL" text="-">
                             <Anchor point="LEFT" relativePoint="RIGHT" offsetX="4" />
                         </Label>
                     </Controls>

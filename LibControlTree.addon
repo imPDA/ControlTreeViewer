@@ -5,7 +5,7 @@
 ## APIVersion: 101049
 ## IsLibrary: false
 ; ## SavedVariables: ...
-## DependsOn: LibSurfaceTools
+## DependsOn: LibSurfaceTools>=9
 ## OptionalDependsOn: merTorchbug Zgoo
 
 controls.xml

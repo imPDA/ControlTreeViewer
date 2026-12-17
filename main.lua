@@ -268,7 +268,9 @@ local function CreateScrollListDataType()
         local label = GetControl(rowControl, 'Label')
         local name, color
         if isHidden then
-            name = ('HIDDEN || %s'):format(node._name)
+            -- name = ('HIDDEN || %s'):format(node._name)
+            -- name = ('|t32:32:/esoui/art/tutorial/stealth-seen.dds|t|| %s'):format(node._name)
+            name = ('|t32:32:LibControlTree/textures/hidden2.dds|t|| %s'):format(node._name)
             color = {0.6, 0.6, 0.6}  -- TODO: define colors
         else
             name = ('%s'):format(node._name)
@@ -357,7 +359,7 @@ local function CreateScrollListDataType()
     local offsetX, offsetY = -4, 0
     CONTROL_TREE_ROWS = LibSurfaceTools.Tools.RigidGrid(GetControl(LIST_CONTROL, 'Contents'), nil, 25, 32)
         :SetOffsets(offsetX, offsetY)
-        :SetTexture('LibControlTree/textures/tree.dds', 2, 2)
+        :SetTexture('LibControlTree/textures/tree2.dds', 2, 2)
 
     ZO_PostHookHandler(GetControl(control, 'ScrollBar'), 'OnValueChanged', function(_, value)
         CONTROL_TREE_ROWS:SetOffsets(offsetX, offsetY-value)
