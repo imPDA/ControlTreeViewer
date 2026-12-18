@@ -55,7 +55,7 @@ jobs:
       uses: m00nyONE/esoui-upload@v2
       with:
         api_key: ${{ secrets.ESOUI_API_KEY }}
-        addon_id: '0000' # replace with the ESOUI addon ID after the first manual upload
+        addon_id: '5255'
         version: ${{ github.ref_name }}
         zip_file: /tmp/${{ steps.setup.outputs.archive_name }}
         description_file: 'description.bbcode'

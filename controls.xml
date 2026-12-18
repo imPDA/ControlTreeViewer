@@ -55,7 +55,7 @@
                     </Controls>
                 </Control>
 
-                <Control name="$(parent)Keybind" resizeToFitDescendents="true">
+                <Control name="$(parent)Keybind" resizeToFitDescendents="true" hidden="true">
                     <Dimensions x="100" y="36" />
                     <Anchor point="BOTTOMLEFT" relativeTo="$(parent)Listing" relativePoint="TOPLEFT" offsetX="-8" offsetY="-12" />
                     <Controls>

@@ -173,7 +173,25 @@ function addon:ShowInTree(control, asRoot)
         self:Update()
     end
 
+    self.lastRequestedControl = control
+
     self:ShowUI()
+end
+
+function addon:GetLastRequestedControl()
+    return self.lastRequestedControl
+end
+
+function addon:IsInView(control)
+    local dataList = ZO_ScrollList_GetDataList(self.scrollList)
+
+    for i = 1, #dataList do
+        local dataEntry = dataList[i]
+        -- df('control exists: %s, node control: %s', tostring(not not dataEntry.control), tostring(dataEntry.data[1]._control:GetName()))
+        if dataEntry.control and dataEntry.data[1]._control == control then
+            return true
+        end
+    end
 end
 
 function addon:ShowUI()
@@ -228,7 +246,7 @@ function addon:InitializeUI()
     local offsetX, offsetY = -4, 0
     local rows = LibSurfaceTools.Tools.RigidGrid(self.scrollList:GetNamedChild('Contents'), nil, 25, 32)
         :SetOffsets(offsetX, offsetY)
-        :SetTexture('ControlTreeViewer/textures/tree2.dds', 2, 2)
+        :SetTexture('ControlTreeViewer/textures/tree3.dds', 2, 2)
 
     ZO_PostHookHandler(self.scrollList:GetNamedChild('ScrollBar'), 'OnValueChanged', function(_, value)
         rows:SetOffsets(offsetX, offsetY-value)
@@ -318,7 +336,7 @@ function addon:HighlightUpdateLoop()
         self.highlight:SetHidden(true)
 
         -- CONTROLNAME_CONTROL:SetHidden(true)
-        self:HideKeybind('update')
+        -- self:HideKeybind('update')
 
         self.controlToOpen = nil
         -- lib.ControlToOpen = nil
@@ -326,18 +344,6 @@ function addon:HighlightUpdateLoop()
 
     -- if tlc == self.previousMOCTLC then return end
     -- self.previousMOCTLC = tlc
-
-    -- if moc == GuiRoot then
-    --     self.previousMOCTLC = GuiRoot
-    --     self.highlight:SetHidden(true)
-
-    --     -- CONTROLNAME_CONTROL:SetHidden(true)
-    --     self:HideKeybind('update')
-
-    --     self.controlToOpen = nil
-    --     -- lib.ControlToOpen = nil
-    --     return
-    -- end
 
     if moc == GuiRoot then
         _hideHighlight()
@@ -359,7 +365,7 @@ function addon:HighlightUpdateLoop()
 
     -- CONTROLNAME_CONTROL:SetText(control:GetName())
     -- CONTROLNAME_CONTROL:SetHidden(false)
-    self:SetKeybind(moc:GetName(), 'update')
+    -- self:SetKeybind(moc:GetName(), 'update')
 end
 
 function addon:OnGlobalMouseClick(button, ctrl, alt, shift, command)
@@ -517,12 +523,12 @@ function addon:InitializeScrollList()
     local function onMouseEnter(rowControl)
         highlight(rowControl)
         local control = rowControl.dataEntry.data[1]._control
-        self:SetKeybind(control:GetName(), 'onmouseover')
+        -- self:SetKeybind(control:GetName(), 'onmouseover')
     end
 
     local function onMouseExit()
         removeHighlight()
-        self:HideKeybind('onmouseover')
+        -- self:HideKeybind('onmouseover')
     end
 
     local function LayoutRow(rowControl, data, scrollList)
@@ -534,7 +540,7 @@ function addon:InitializeScrollList()
         if isHidden then
             -- name = ('HIDDEN || %s'):format(node._name)
             -- name = ('|t32:32:/esoui/art/tutorial/stealth-seen.dds|t|| %s'):format(node._name)
-            name = ('|t32:32:ControlTreeViewer/textures/hidden2.dds|t|| %s'):format(node._name)
+            name = zo_iconTextFormat('ControlTreeViewer/textures/hidden3.dds', 16, 16, node._name, true)
             color = {0.6, 0.6, 0.6}  -- TODO: define colors
         else
             name = ('%s'):format(node._name)
@@ -651,6 +657,9 @@ EVENT_MANAGER:RegisterForEvent(EVENT_NAMESPACE, EVENT_ADD_ON_LOADED, OnAddonLoad
 ControlTreeViewer = {
     ShowInTree = function(...) addon:ShowInTree(...) end,
     Hide = function() addon:HideUI() end,
+    IsHidden = function() return addon:IsUIHidden() end,
+    GetLastRequestedControl = function() return addon:GetLastRequestedControl() end,
+    IsInView = function(...) return addon:IsInView(...) end,
 }
 
 -- TODO: update if control got update (hidden -> visible)
