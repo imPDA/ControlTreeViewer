@@ -228,7 +228,7 @@ function addon:InitializeUI()
     local offsetX, offsetY = -4, 0
     local rows = LibSurfaceTools.Tools.RigidGrid(self.scrollList:GetNamedChild('Contents'), nil, 25, 32)
         :SetOffsets(offsetX, offsetY)
-        :SetTexture('ControlTreeViewer/textures/tree.dds', 2, 2)
+        :SetTexture('ControlTreeViewer/textures/tree2.dds', 2, 2)
 
     ZO_PostHookHandler(self.scrollList:GetNamedChild('ScrollBar'), 'OnValueChanged', function(_, value)
         rows:SetOffsets(offsetX, offsetY-value)
