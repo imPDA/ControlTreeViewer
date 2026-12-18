@@ -534,7 +534,7 @@ function addon:InitializeScrollList()
         if isHidden then
             -- name = ('HIDDEN || %s'):format(node._name)
             -- name = ('|t32:32:/esoui/art/tutorial/stealth-seen.dds|t|| %s'):format(node._name)
-            name = ('|t32:32:LibControlTree/textures/hidden2.dds|t|| %s'):format(node._name)
+            name = ('|t32:32:ControlTreeViewer/textures/hidden2.dds|t|| %s'):format(node._name)
             color = {0.6, 0.6, 0.6}  -- TODO: define colors
         else
             name = ('%s'):format(node._name)

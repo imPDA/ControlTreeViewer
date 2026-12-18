@@ -1,0 +1,37 @@
+ControlTreeViewer is a developer tool for inspecting the UI control tree of any control in The Elder Scrolls Online.
+
+[SIZE="3"][COLOR="YellowGreen"]Dependencies[/COLOR][/SIZE]
+[LIST]
+[*][URL="https://www.esoui.com/downloads/info4584-LibSurfaceTools.html"]LibSurfaceTools[/URL]
+[*][URL="https://www.esoui.com/downloads/info2601.html"]Mer Torchbug[/URL] (optional)
+[*][URL="https://www.esoui.com/downloads/info24-Zgoo-datainspectiontool.html"]Zgoo[/URL] (optional)
+[/LIST]
+
+[SIZE="3"][COLOR="YellowGreen"]Features[/COLOR][/SIZE]
+
+[LIST]
+[*]Hover any UI control to highlight it
+[*]Press [b]Ctrl + LMB[/b] to open the control's top-level control in the tree view, automatically expanded and scrolled to the selected control
+[*]Expand and collapse branches to browse child controls
+[*]Every row shows the control name and type; hidden controls are shown in gray with a hidden icon
+[*]Hover a row to highlight the matching control in the game UI
+[*]Press [b]Ctrl + LMB[/b] on a row to open that control in Mer Torchbug (if installed) or Zgoo
+[*]Movable window; its position is saved between sessions
+[*]Slash commands: [b]/ctrltree[/b] and [b]/controltree[/b] toggle the window
+[/LIST]
+
+[SIZE="3"][COLOR="YellowGreen"]API for addon developers[/COLOR][/SIZE]
+
+[CODE]
+ControlTreeViewer.ShowInTree(control)       -- opens the control's top-level control and highlights it
+ControlTreeViewer.ShowInTree(control, true) -- shows the control as the tree root
+ControlTreeViewer.Hide()                    -- hides the window
+[/CODE]
+
+[SIZE="3"][COLOR="YellowGreen"]Source code[/COLOR][/SIZE]
+
+[URL="https://github.com/imPDA/ControlTreeViewer"]https://github.com/imPDA/ControlTreeViewer[/URL]
+
+[SIZE="3"][COLOR="YellowGreen"]Contacts[/COLOR][/SIZE]
+
+You can send me feedback via Discord (@impda) or open an issue on [URL="https://github.com/imPDA/ControlTreeViewer/issues"]GitHub[/URL].
