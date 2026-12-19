@@ -3,7 +3,7 @@ local df = DEBUG and df or function(...) end
 
 
 local ADDON_NAME = 'ControlTreeViewer'
-local ADDON_VERSION = '1'
+local ADDON_VERSION = '2'
 local EVENT_NAMESPACE = ADDON_NAME..'EVENT_NAMESPACE'
 
 local CONTROL_TYPE_NAMES = {

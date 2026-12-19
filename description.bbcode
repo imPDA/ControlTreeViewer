@@ -26,6 +26,9 @@ ControlTreeViewer is a developer tool for inspecting the UI control tree of any 
 ControlTreeViewer.ShowInTree(control)       -- opens the control's top-level control and highlights it
 ControlTreeViewer.ShowInTree(control, true) -- shows the control as the tree root
 ControlTreeViewer.Hide()                    -- hides the window
+ControlTreeViewer.IsHidden()                -- returns true if the window is hidden
+ControlTreeViewer.GetLastRequestedControl() -- returns the last control passed to ShowInTree
+ControlTreeViewer.IsInView(control)         -- returns true if the control has a visible row in the tree
 [/CODE]
 
 [SIZE="3"][COLOR="YellowGreen"]Source code[/COLOR][/SIZE]

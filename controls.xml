@@ -77,7 +77,7 @@
             <AnchorFill />
         </Texture>
 
-        <Texture name="ControlTreeViewerControlHighlight" color="0000FF" alpha="0.15" excludeFromResizeToFitExtents="true" layer="OVERLAY">
+        <Texture name="ControlTreeViewerControlHighlight" color="0000FF" alpha="0.15" excludeFromResizeToFitExtents="true" tier="HIGH" layer="OVERLAY">
             <AnchorFill />
             <Controls>
                 <Backdrop name="$(parent)Background" inherits="ZO_GamepadNormalOutlineThin" inheritAlpha="false" edgeColor="00FF00">

@@ -45,4 +45,13 @@ ControlTreeViewer.ShowInTree(control, true)
 
 -- Hides the window.
 ControlTreeViewer.Hide()
+
+-- Returns true if the window is hidden.
+ControlTreeViewer.IsHidden()
+
+-- Returns the last control passed to ShowInTree.
+ControlTreeViewer.GetLastRequestedControl()
+
+-- Returns true if the control currently has a visible row in the tree.
+ControlTreeViewer.IsInView(control)
 ```

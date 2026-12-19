@@ -1,2 +1,8 @@
+V2
+- Added `IsHidden`, `GetLastRequestedControl` and `IsInView` API methods
+- Keybind hint in the tree window is now hidden
+- Updated tree and hidden control textures
+- Fixed control highlight layer
+
 V1
 - Initial release
